@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envelope QR Gift</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fff3f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .card { width: 320px; text-align: center; }
+
+    .envelope {
+      width: 100%; height: 220px; position: relative;
+      background: #ff7aa2; border-radius: 12px;
+      overflow: hidden; cursor: pointer;
+    }
+
+    .flap {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 55%;
+      background: #ff5c8a;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s ease;
+      z-index: 5;
+    }
+
+    .flap.open { transform: rotateX(180deg); z-index: 1; }
+
+    .qr-container {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      opacity: 0; transform: translateY(50px);
+      transition: all 0.9s ease;
+      z-index: 3; pointer-events: none;
+    }
+
+    .qr-container.show {
+      opacity: 1; transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .qr-container img {
+      width: 150px; background: #fff;
+      padding: 10px; border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .open-link, .download-btn {
+      margin-top: 6px;
+      padding: 8px 18px;
+      border: none; border-radius: 20px;
+      font-size: 14px; cursor: pointer;
+    }
+
+    .open-link { background: #ff3f7f; color: #fff; }
+    .download-btn { background: #b3005e; color: #fff; }
+
+    .hint { margin-top: 12px; font-size: 14px; color: #b3005e; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="envelope" id="envelope">
+      <div class="flap" id="flap"></div>
+
+      <!-- QR GENERATED FROM LINK -->
+      <div class="qr-container" id="qrBox">
+        <img id="qrImg" alt="QR Code" />
+
+        <a id="openLink" target="_blank">
+          <button class="open-link">Open Link</button>
+        </a>
+
+        <a id="downloadQR" download="My_QR.png">
+          <button class="download-btn">Download QR</button>
+        </a>
+      </div>
+    </div>
+    <div class="hint" id="hint">Tap the envelope 💌</div>
+  </div>
+
+  <script>
+    // 🔗 PUT YOUR LINK HERE
+    const link = "https://example.com";  // <-- change this
+
+    // Create QR from link (online API)
+    const qrURL = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(link)}`;
+
+    document.getElementById('qrImg').src = qrURL;
+    document.getElementById('openLink').href = link;
+    document.getElementById('downloadQR').href = qrURL;
+
+    const envelope = document.getElementById('envelope');
+    const flap = document.getElementById('flap');
+    const qrBox = document.getElementById('qrBox');
+    const hint = document.getElementById('hint');
+
+    let opened = false;
+
+    envelope.addEventListener('click', () => {
+      if (!opened) {
+        flap.classList.add('open');
+        qrBox.classList.add('show');
+        hint.innerText = 'Scan, open or download 💕';
+        opened = true;
+      }
+    });
+  </script>
+
+</body>
+</html>
